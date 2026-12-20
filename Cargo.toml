@@ -1,0 +1,49 @@
+[package]
+name = "p65_chaos"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+default = ["procfs"]
+# 装载后由固件自己打开应用（调试冒烟用）
+autoopen = []
+# 装载后由固件打开系统「设置」（id 22），取系统原生列表页基准
+opensettings = []
+# 试装载器能不能解析未定义符号（clock_gettime）
+symtest = []
+# 内存/存储数据行：走 /proc 文本接口。装载器的符号表不导出 libc 的 open/read/close，
+# 这三支改调固件自己的 VFS 入口（从 nsh 的 cat 实现里读出来）。
+procfs = []
+wfprobe = []
+openvib = []
+openwatch = []
+openbright = []
+openabout = []
+openlog = []
+navdbg = []
+backprobe = []
+tour = []
+# 独立表盘快照与最高画质背景滤波原型（/data/chaos/blur_once 触发）
+blurproto = []
+# 临时诊断导出（blur_once 触发、快照/滤波结果落盘）；发布版不启用
+blurdiag = []
+# 可拆卸的 Chaos 自有页面 DRAW 背景绘制探针
+bgdrawprobe = ["blurproto"]
+# 动态识别真实启动器网格，并在其背景 DRAW 后绘制探针
+bglaunchprobe = ["blurproto"]
+# 玻璃质感实验：只改小部件卡片样式，不启用模糊链路
+glassonly = []
+# 玻璃质感并入正式模糊链路
+glassprobe = []
+
+[lib]
+crate-type = ["staticlib"]
+path = "lib.rs"
+
+[profile.release]
+panic = "abort"
+opt-level = "z"
+lto = true
+codegen-units = 1
+debug = false
+iconhide = []
