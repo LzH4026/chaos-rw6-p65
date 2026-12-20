@@ -1,0 +1,8 @@
+/target
+/dist
+*.ko
+*.face
+*.bin
+*.o
+*.rlib
+Cargo.lock.bak
